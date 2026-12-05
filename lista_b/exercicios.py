@@ -12,81 +12,231 @@ o mesmo contrato da aula05.
 # ---------- Bloco 1: ordenacao ----------
 
 def passagem_bubble(lista):
-    """Uma unica passagem completa da esquerda para a direita, trocando
-    vizinhos fora de ordem. Devolve uma copia; nao altera a entrada."""
-    pass
+    copia = lista[:]
+
+    for i in range(len(copia) - 1):
+        if copia[i] > copia[i + 1]:
+            auxiliar = copia[i]
+            copia[i] = copia[i + 1]
+            copia[i + 1] = auxiliar
+
+    return copia
 
 
 def bubble_sort(lista):
-    """Bubble sort crescente, parando quando uma passagem nao faz troca.
-    Devolve (lista_ordenada, comparacoes, trocas): conte toda comparacao
-    entre vizinhos e somente as trocas que acontecerem."""
-    pass
+    copia = lista[:]
+    comparacoes = 0
+    trocas = 0
+
+    fim = len(copia) - 1
+
+    while fim > 0:
+        trocou = False
+
+        for i in range(fim):
+            comparacoes += 1
+
+            if copia[i] > copia[i + 1]:
+                auxiliar = copia[i]
+                copia[i] = copia[i + 1]
+                copia[i + 1] = auxiliar
+
+                trocas += 1
+                trocou = True
+
+        if trocou == False:
+            break
+
+        fim -= 1
+
+    return copia, comparacoes, trocas
 
 
 def selection_sort(lista):
-    """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
-    trocas): conte cada comparacao entre candidatos e as trocas reais
-    (nao conte a troca de um valor consigo mesmo)."""
-    pass
+    copia = lista[:]
+    comparacoes = 0
+    trocas = 0
+
+    for inicio in range(len(copia)):
+        posicao_menor = inicio
+
+        for i in range(inicio + 1, len(copia)):
+            comparacoes += 1
+
+            if copia[i] < copia[posicao_menor]:
+                posicao_menor = i
+
+        if posicao_menor != inicio:
+            auxiliar = copia[inicio]
+            copia[inicio] = copia[posicao_menor]
+            copia[posicao_menor] = auxiliar
+
+            trocas += 1
+
+    return copia, comparacoes, trocas
 
 
 def insertion_sort(lista):
-    """Insira cada proximo valor na posicao certa do trecho ja ordenado.
-    Devolve uma copia; nao altera a entrada."""
-    pass
+    copia = lista[:]
+
+    for i in range(1, len(copia)):
+        atual = copia[i]
+        j = i - 1
+
+        while j >= 0 and copia[j] > atual:
+            copia[j + 1] = copia[j]
+            j -= 1
+
+        copia[j + 1] = atual
+
+    return copia
 
 
 def quicksort(lista):
-    """(Desafio) Quicksort recursivo, separando menores, iguais e maiores
-    que o pivo. Devolve uma copia."""
-    pass
+    if len(lista) <= 1:
+        return lista[:]
+
+    pivo = lista[len(lista) // 2]
+
+    menores = []
+    iguais = []
+    maiores = []
+
+    for numero in lista:
+        if numero < pivo:
+            menores.append(numero)
+        elif numero == pivo:
+            iguais.append(numero)
+        else:
+            maiores.append(numero)
+
+    parte_menor = quicksort(menores)
+    parte_maior = quicksort(maiores)
+
+    return parte_menor + iguais + parte_maior
 
 
 # ---------- Bloco 2: dois indices e janela ----------
 
 def eh_palindromo(texto):
-    """True se a sequencia for igual de tras para frente. Maiusculas e
-    espacos contam."""
-    pass
+    esquerda = 0
+    direita = len(texto) - 1
+
+    while esquerda < direita:
+        if texto[esquerda] != texto[direita]:
+            return False
+
+        esquerda += 1
+        direita -= 1
+
+    return True
 
 
 def par_que_soma(lista, alvo):
-    """Lista JA ORDENADA. Dois indices distintos cuja soma e alvo, ou
-    (-1, -1). Use dois indices, sem laco dentro de laco."""
-    pass
+    esquerda = 0
+    direita = len(lista) - 1
+
+    while esquerda < direita:
+        resultado = lista[esquerda] + lista[direita]
+
+        if resultado == alvo:
+            return (esquerda, direita)
+
+        elif resultado < alvo:
+            esquerda += 1
+
+        else:
+            direita -= 1
+
+    return (-1, -1)
 
 
 def remove_repetidos_ordenada(lista):
-    """Lista JA ORDENADA. Copia com uma ocorrencia de cada valor."""
-    pass
+    copia = []
+
+    if len(lista) == 0:
+        return copia
+
+    copia.append(lista[0])
+
+    for i in range(1, len(lista)):
+        ultimo = copia[len(copia) - 1]
+
+        if lista[i] != ultimo:
+            copia.append(lista[i])
+
+    return copia
 
 
 def soma_maxima_janela(lista, k):
-    """Maior soma de um trecho consecutivo de tamanho k (1 <= k <= n).
-    Atualize a janela sem somar tudo de novo."""
-    pass
+    soma = 0
+
+    for i in range(k):
+        soma += lista[i]
+
+    maior_soma = soma
+
+    for i in range(k, len(lista)):
+        soma -= lista[i - k]
+        soma += lista[i]
+
+        if soma > maior_soma:
+            maior_soma = soma
+
+    return maior_soma
 
 
 def conta_janelas_acima(lista, k, limite):
-    """(Desafio) Quantas janelas consecutivas de tamanho k tem soma
-    ESTRITAMENTE maior que limite. Atualize a soma em tempo constante."""
-    pass
+    soma = 0
+    quantidade = 0
+
+    for i in range(k):
+        soma += lista[i]
+
+    if soma > limite:
+        quantidade += 1
+
+    for i in range(k, len(lista)):
+        soma -= lista[i - k]
+        soma += lista[i]
+
+        if soma > limite:
+            quantidade += 1
+
+    return quantidade
 
 
 # ---------- Bloco 3: contagem por chave ----------
 
 def conta_frequencias(lista):
-    """Dicionario com a frequencia de cada valor."""
-    pass
+    frequencias = {}
+
+    for numero in lista:
+        if numero not in frequencias:
+            frequencias[numero] = 1
+        else:
+            frequencias[numero] += 1
+
+    return frequencias
 
 
 def mais_frequente(lista):
-    """Valor mais frequente; em empate, o que apareceu primeiro.
-    Lista nao vazia."""
-    pass
+    frequencias = conta_frequencias(lista)
+
+    maior = lista[0]
+
+    for numero in lista:
+        if frequencias[numero] > frequencias[maior]:
+            maior = numero
+
+    return maior
 
 
 def primeiro_unico(lista):
-    """Primeiro valor que aparece uma unica vez, ou None. Use dicionario."""
-    pass
+    frequencias = conta_frequencias(lista)
+
+    for numero in lista:
+        if frequencias[numero] == 1:
+            return numero
+
+    return None
